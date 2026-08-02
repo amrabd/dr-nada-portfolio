@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Case Gallery - Dentelo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sacramento&display=swap" rel="stylesheet">
+  <!-- 
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./favicon.svg" type="image/svg+xml">
+
+  <!-- 
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!-- 
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- 
+    - our work / cases css
+  -->
+  <link rel="stylesheet" href="./assets/css/cases.css">
+</head>
+
+<body id="top">
+
+  <!-- 
+    - #HEADER
+  -->
+
+  <header class="header">
+
+    <div class="header-top">
+      <div class="container">
+
+        <ul class="contact-list">
+
+          <li class="contact-item">
+            <ion-icon name="mail-outline"></ion-icon>
+
+            <a href="mailto:nadaabdusaber1@gmail.com" class="contact-link">nadaabdusaber1@gmail.com</a>
+          </li>
+
+          <li class="contact-item">
+            <ion-icon name="call-outline"></ion-icon>
+
+            <a href="tel:+201224876987" class="contact-link">+20 1224 876 987</a>
+          </li>
+
+        </ul>
+
+        <ul class="social-list">
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-youtube"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+
+    <div class="header-bottom" data-header>
+      <div class="container">
+
+        <a href="index.html" class="logo">DR. NADA</a>
+
+        <nav class="navbar container" data-navbar>
+          <ul class="navbar-list">
+
+            <li>
+              <a href="index.html#home" class="navbar-link" data-nav-link style="color: rgb(37, 128, 208);">Home</a>
+            </li>
+
+            <li>
+              <a href="index.html#service" class="navbar-link" data-nav-link style="color: rgb(37, 128, 208);">Services</a>
+            </li>
+
+            <li>
+              <a href="index.html#about" class="navbar-link" data-nav-link style="color: rgb(37, 128, 208);">About Us</a>
+            </li>
+
+            <li>
+              <a href="cases.html" class="navbar-link" data-nav-link style="color: rgb(37, 128, 208);">Our Work</a>
+            </li>
+
+            <li>
+              <a href="index.html#blog" class="navbar-link" data-nav-link style="color: rgb(37, 128, 208);">Blog</a>
+            </li>
+
+            <li>
+              <a href="index.html#footer" class="navbar-link" data-nav-link style="color: rgb(37, 128, 208);">Contact Us</a>
+            </li>
+
+          </ul>
+        </nav>
+
+        <a href="#" class="btn">N</a>
+
+        <button class="nav-toggle-btn" aria-label="Toggle menu" data-nav-toggler>
+          <ion-icon name="menu-sharp" aria-hidden="true" class="menu-icon"></ion-icon>
+          <ion-icon name="close-sharp" aria-hidden="true" class="close-icon"></ion-icon>
+        </button>
+
+      </div>
+    </div>
+
+  </header>
+
+
+
+
+  <main>
+    <article>
+
+      <!-- 
+        - #PAGE BANNER
+      -->
+
+      <section class="page-banner" aria-label="page banner">
+        <div class="container">
+          <h1 class="page-banner-title" id="banner-title">Case Gallery</h1>
+          <p class="page-banner-breadcrumb">
+            <a href="index.html">Home</a> / <a href="cases.html">Our Work</a> / <span id="banner-crumb">Gallery</span>
+          </p>
+        </div>
+      </section>
+
+
+
+
+      <!-- 
+        - #GALLERY
+      -->
+
+      <section class="section gallery-section" aria-label="image gallery">
+        <div class="container">
+
+          <a href="cases.html" class="gallery-back-link">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            Back to Our Work
+          </a>
+
+          <h2 class="h2 section-title gallery-title" id="gallery-title">All Photos</h2>
+
+          <div class="gallery-grid" id="gallery-grid">
+            <!-- images injected by script -->
+          </div>
+
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+
+
+
+  <!-- 
+    - #LIGHTBOX
+  -->
+
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous image">
+      <ion-icon name="chevron-back-outline"></ion-icon>
+    </button>
+    <button class="lightbox-next" id="lightbox-next" aria-label="Next image">
+      <ion-icon name="chevron-forward-outline"></ion-icon>
+    </button>
+    <div class="lightbox-img-wrapper">
+      <img src="" alt="" id="lightbox-img">
+    </div>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+
+
+
+
+  <!-- 
+    - #FOOTER
+  -->
+
+  <footer class="footer" id="footer">
+
+    <div class="footer-top section">
+      <div class="container">
+
+        <div class="footer-brand">
+
+          <a href="index.html" class="logo">DR.NADA</a>
+
+          <p class="footer-text">
+            We're dedicated to providing exceptional dental care with a personal touch.
+            Your comfort and oral health are our top priority, every visit.
+          </p>
+
+          <div class="schedule">
+            <div class="schedule-icon">
+              <ion-icon name="time-outline"></ion-icon>
+            </div>
+
+            <span class="span">
+              Monday - Saturday:<br>
+              9:00am - 10:00Pm
+            </span>
+          </div>
+
+        </div>
+
+        <ul class="footer-list">
+
+          <li>
+            <p class="footer-list-title">Contact Us</p>
+          </li>
+
+          <li class="footer-item">
+            <div class="item-icon">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <address class="item-text">
+              Assiut government<br>
+              Egypt
+            </address>
+          </li>
+
+          <li class="footer-item">
+            <div class="item-icon">
+              <ion-icon name="call-outline"></ion-icon>
+            </div>
+
+            <a href="tel:+201224876987" class="footer-link">+20 1224 876 987</a>
+          </li>
+
+          <li class="footer-item">
+            <div class="item-icon">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+
+            <a href="mailto:nadaabdusaber1@gmail.com" class="footer-link">nadaabdusaber1@gmail.com</a>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+
+        <p class="copyright">
+          &copy; 2026 All Rights Reserved by eng\AmrAbdo.
+        </p>
+
+        <ul class="social-list">
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-facebook"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-instagram"></ion-icon>
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="social-link">
+              <ion-icon name="logo-twitter"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+    </div>
+
+  </footer>
+
+
+
+
+  <!-- 
+    - #BACK TO TOP
+  -->
+
+  <a href="#top" class="back-top-btn" aria-label="back to top" data-back-top-btn>
+    <ion-icon name="caret-up" aria-hidden="true"></ion-icon>
+  </a>
+
+
+
+
+  <!-- 
+    - custom js link
+  -->
+  <script src="./assets/js/script.js" defer></script>
+
+  <!-- 
+    - gallery data + logic
+    - each case folder must contain images named img-01.jpg ... img-NN.jpg
+  -->
+  <script>
+    const casesData = {
+      "1": { title: "Restorations", folder: "case-1", count: 19 },
+      "2": { title: "Endodontic Treatment", folder: "case-2", count: 29 },
+      "3": { title: "Pedodontics", folder: "case-3", count: 17 },
+      "4": { title: "Oral Hygiene", folder: "case-4", count: 60 },
+      "5": { title: "Oral Surgery", folder: "case-5", count: 20 },
+      "6": { title: "Prosthodontics (Fixed, Removable)", folder: "case-6", count: 12 },
+    };
+
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const caseId = params.get("case") || "1";
+      const data = casesData[caseId] || casesData["1"];
+
+      document.getElementById("page-title").textContent = data.title + " - Photo Gallery - Dentelo";
+      document.getElementById("banner-title").textContent = data.title;
+      document.getElementById("banner-crumb").textContent = data.title;
+      document.getElementById("gallery-title").textContent = data.title + " \u2014 All Photos";
+
+      const images = [];
+      for (let i = 1; i <= data.count; i++) {
+        const num = String(i).padStart(2, "0");
+        images.push(`./assets/images/gallery/${data.folder}/img-${num}.jpg`);
+      }
+
+      const grid = document.getElementById("gallery-grid");
+      images.forEach((src, index) => {
+        const item = document.createElement("button");
+        item.className = "gallery-item";
+        item.setAttribute("type", "button");
+        item.setAttribute("aria-label", `Open photo ${index + 1}`);
+        item.innerHTML = `<img src="${src}" alt="${data.title} photo ${index + 1}" loading="lazy">`;
+        item.addEventListener("click", () => openLightbox(index));
+        grid.appendChild(item);
+      });
+
+      // lightbox
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightbox-img");
+      const counter = document.getElementById("lightbox-counter");
+      let currentIndex = 0;
+
+      function openLightbox(index) {
+        currentIndex = index;
+        updateLightbox();
+        lightbox.classList.add("active");
+      }
+
+      function updateLightbox() {
+        lightboxImg.src = images[currentIndex];
+        lightboxImg.alt = `${data.title} photo ${currentIndex + 1}`;
+        counter.textContent = `${currentIndex + 1} / ${images.length}`;
+      }
+
+      function closeLightbox() { lightbox.classList.remove("active"); }
+
+      function showPrev() {
+        currentIndex = (currentIndex - 1 + images.length) % images.length;
+        updateLightbox();
+      }
+
+      function showNext() {
+        currentIndex = (currentIndex + 1) % images.length;
+        updateLightbox();
+      }
+
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      document.getElementById("lightbox-prev").addEventListener("click", showPrev);
+      document.getElementById("lightbox-next").addEventListener("click", showNext);
+
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("active")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowLeft") showPrev();
+        if (e.key === "ArrowRight") showNext();
+      });
+    })();
+  </script>
+
+  <!-- 
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Case - Internal Tool - Dentelo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Roboto:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/cases.css">
+
+  <style>
+    body { background-color: var(--cultured); }
+
+    .admin-wrap {
+      max-width: 1300px;
+      margin-inline: auto;
+      padding: 30px 20px 80px;
+    }
+
+    .admin-header {
+      background-color: var(--oxford-blue-1);
+      padding: 25px 20px;
+      margin-block-end: 30px;
+    }
+
+    .admin-header .container {
+      max-width: 1300px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .admin-header h1 {
+      color: var(--white);
+      font-family: var(--ff-poppins);
+      font-size: 2rem;
+      font-weight: var(--fw-700);
+    }
+
+    .admin-header p { color: var(--lavender-web); font-size: var(--fs-7); }
+
+    .admin-grid {
+      display: grid;
+      gap: 30px;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 1100px) {
+      .admin-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+
+    .admin-panel {
+      background-color: var(--white);
+      border-radius: var(--radius-4);
+      box-shadow: var(--shadow-5);
+      padding: 25px;
+    }
+
+    .admin-panel h2 {
+      font-family: var(--ff-poppins);
+      font-size: 1.9rem;
+      color: var(--oxford-blue-2);
+      margin-block-end: 20px;
+      font-weight: var(--fw-700);
+    }
+
+    .field { margin-block-end: 18px; }
+
+    .field label {
+      display: block;
+      font-weight: var(--fw-600);
+      font-size: var(--fs-7);
+      color: var(--oxford-blue-2);
+      margin-block-end: 6px;
+    }
+
+    .field input[type="text"],
+    .field input[type="number"],
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--gainsboro_50, #d9dee5);
+      border-radius: var(--radius-4);
+      padding: 12px 14px;
+      font-family: var(--ff-roboto);
+      font-size: 1.5rem;
+      color: var(--oxford-blue-2);
+      box-sizing: border-box;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: 2px solid var(--royal-blue-light);
+      outline-offset: 1px;
+    }
+
+    .field textarea { min-height: 90px; resize: vertical; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    .upload-tile {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-4);
+      border: 2px dashed var(--gainsboro_50, #c9d2de);
+      background-color: var(--cultured, #f4f6fa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .upload-tile:hover { border-color: var(--royal-blue-light); }
+
+    .upload-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .upload-tile .plus-mark {
+      font-size: 40px;
+      line-height: 1;
+      color: var(--royal-blue-light);
+      font-weight: var(--fw-700);
+    }
+
+    .upload-tile input[type="file"] { display: none; }
+
+    .upload-tile-label {
+      display: block;
+      font-size: var(--fs-7);
+      font-weight: var(--fw-600);
+      color: var(--oxford-blue-2);
+      margin-block-end: 6px;
+    }
+
+    .before-after-uploads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-block-end: 18px;
+    }
+
+    .gallery-uploader {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+    }
+
+    .gallery-uploader .upload-tile { aspect-ratio: 1 / 1; }
+
+    .gallery-uploader .thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-4);
+      overflow: hidden;
+    }
+
+    .gallery-uploader .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .gallery-uploader .thumb .remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background-color: hsla(0, 0%, 0%, 0.65);
+      color: var(--white);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-count {
+      font-size: var(--fs-7);
+      color: var(--sonic-silver);
+      margin-block: 10px 14px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-image: var(--gradient);
+      color: var(--white);
+      border: none;
+      font-size: var(--fs-7);
+      font-weight: var(--fw-600);
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: var(--radius-4);
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+    }
+
+    .btn-primary:hover { filter: brightness(1.05); }
+
+    .btn-secondary {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--oxford-blue-2);
+      border: 2px solid var(--gainsboro_50, #d9dee5);
+      font-size: var(--fs-7);
+      font-weight: var(--fw-600);
+      text-transform: uppercase;
+      padding: 12px 22px;
+      border-radius: var(--radius-4);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-secondary:hover { border-color: var(--royal-blue-light); color: var(--royal-blue-light); }
+
+    .action-row {
+      display: flex;
+      gap: 12px;
+      margin-block-start: 20px;
+      flex-wrap: wrap;
+    }
+
+    .queue-section {
+      margin-block-start: 30px;
+      padding-block-start: 25px;
+      border-block-start: 1px solid var(--gainsboro_50, #e2e6ec);
+    }
+
+    .queue-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-block: 12px 20px;
+    }
+
+    .queue-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--cultured, #f4f6fa);
+      border-radius: var(--radius-6);
+      padding: 8px 14px;
+      font-size: var(--fs-7);
+    }
+
+    .queue-chip button {
+      border: none;
+      background: none;
+      color: var(--bittersweet, #e14434);
+      cursor: pointer;
+      font-weight: var(--fw-700);
+    }
+
+    .empty-msg { color: var(--sonic-silver); font-size: var(--fs-7); }
+
+    .preview-sticky { position: sticky; top: 20px; }
+
+    .status-msg {
+      margin-block-start: 14px;
+      font-size: var(--fs-7);
+      padding: 12px 14px;
+      border-radius: var(--radius-4);
+    }
+
+    .status-msg.success { background-color: #e4f6ea; color: #1c7c3f; }
+
+    .status-msg.error { background-color: #fdeceb; color: #b3261e; }
+
+    .code-box {
+      background-color: #1e2430;
+      color: #d7e0ee;
+      border-radius: var(--radius-4);
+      padding: 16px;
+      font-family: monospace;
+      font-size: 1.3rem;
+      max-height: 260px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .instructions {
+      background-color: #eef4ff;
+      border-radius: var(--radius-4);
+      padding: 18px 20px;
+      font-size: var(--fs-7);
+      line-height: 1.7;
+      color: var(--oxford-blue-2);
+      margin-block-end: 25px;
+    }
+
+    .instructions strong { color: var(--royal-blue-light); }
+  </style>
+</head>
+
+<body>
+
+  <div class="admin-header">
+    <div class="container">
+      <div>
+        <h1>Add Case — Internal Tool</h1>
+        <p>This page is for clinic use only. It is not linked from the public site.</p>
+      </div>
+      <a href="cases.html" class="btn-outline" style="border-color: var(--white); color: var(--white);">
+        View Public "Our Work" Page
+      </a>
+    </div>
+  </div>
+
+  <div class="admin-wrap">
+
+    <div class="instructions">
+      <strong>How it works:</strong> fill in the case details, upload the before/after photos, then upload as
+      many gallery photos as you want using the <strong>+</strong> tile (keep clicking it to add more — there's
+      no limit). When you're done with a case, click <strong>"Add Case to Export List"</strong>. You can add
+      several cases before exporting. When ready, click <strong>"Export ZIP"</strong> — you'll get a ZIP file
+      with the correctly named/renamed images, plus two text files with the exact code to paste into
+      <strong>cases.html</strong> and <strong>gallery.html</strong>.
+    </div>
+
+    <div class="admin-grid">
+
+      <!-- FORM -->
+      <div class="admin-panel">
+        <h2>Case Details</h2>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="case-number">Case Number</label>
+            <input type="number" id="case-number" min="1" value="7">
+          </div>
+          <div class="field">
+            <label for="case-badge">Category / Badge</label>
+            <input type="text" id="case-badge" placeholder="e.g. Oral Surgery">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="case-title">Case Title</label>
+          <input type="text" id="case-title" placeholder="e.g. Wisdom Tooth Extraction">
+        </div>
+
+        <div class="field">
+          <label for="case-desc">Description</label>
+          <textarea id="case-desc" placeholder="Short description of the treatment and result..."></textarea>
+        </div>
+
+        <div class="row-3">
+          <div class="field">
+            <label for="case-treatment">Treatment</label>
+            <input type="text" id="case-treatment" placeholder="e.g. Surgical extraction">
+          </div>
+          <div class="field">
+            <label for="case-sessions">Sessions</label>
+            <input type="text" id="case-sessions" placeholder="e.g. 1 visit">
+          </div>
+          <div class="field">
+            <label for="case-duration">Duration</label>
+            <input type="text" id="case-duration" placeholder="e.g. Same day">
+          </div>
+        </div>
+
+        <div class="before-after-uploads">
+          <div>
+            <span class="upload-tile-label">Before Photo</span>
+            <label class="upload-tile" id="before-tile">
+              <span class="plus-mark">+</span>
+              <input type="file" accept="image/*" id="before-input">
+            </label>
+          </div>
+          <div>
+            <span class="upload-tile-label">After Photo</span>
+            <label class="upload-tile" id="after-tile">
+              <span class="plus-mark">+</span>
+              <input type="file" accept="image/*" id="after-input">
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="upload-tile-label">Gallery Photos (upload as many as you like)</span>
+          <div class="gallery-uploader" id="gallery-uploader">
+            <label class="upload-tile" id="gallery-add-tile">
+              <span class="plus-mark">+</span>
+              <input type="file" accept="image/*" id="gallery-input" multiple>
+            </label>
+          </div>
+          <p class="gallery-count" id="gallery-count">0 photos added</p>
+        </div>
+
+        <div class="action-row">
+          <button class="btn-primary" id="add-case-btn" style="width:auto; flex:1;">Add Case to Export List</button>
+          <button class="btn-secondary" id="clear-form-btn">Clear Form</button>
+        </div>
+
+        <div id="form-status"></div>
+      </div>
+
+      <!-- PREVIEW + QUEUE -->
+      <div class="preview-sticky">
+
+        <div class="admin-panel">
+          <h2>Live Preview</h2>
+          <div class="case-detail-card" id="preview-card">
+
+            <div class="case-detail-images">
+              <figure>
+                <img id="preview-before" src="" alt="Before" style="width:100%;height:100%;object-fit:cover;background:#e5e9f0;">
+                <figcaption>Before</figcaption>
+              </figure>
+              <figure>
+                <img id="preview-after" src="" alt="After" style="width:100%;height:100%;object-fit:cover;background:#e5e9f0;">
+                <figcaption>After</figcaption>
+              </figure>
+            </div>
+
+            <span class="case-detail-badge" id="preview-badge">Category</span>
+            <h3 class="h3" id="preview-title">Case Title</h3>
+            <p class="card-text" id="preview-desc">Description will appear here.</p>
+
+            <ul class="case-detail-meta">
+              <li><span class="label">Treatment</span><span class="value" id="preview-treatment">—</span></li>
+              <li><span class="label">Sessions</span><span class="value" id="preview-sessions">—</span></li>
+              <li><span class="label">Duration</span><span class="value" id="preview-duration">—</span></li>
+            </ul>
+
+            <div class="case-detail-more">
+              <span class="btn-outline">See More Images</span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="admin-panel queue-section" style="margin-block-start:20px;">
+          <h2>Export List (<span id="queue-total">0</span> cases)</h2>
+          <div class="queue-list" id="queue-list">
+            <p class="empty-msg" id="queue-empty">No cases added yet.</p>
+          </div>
+          <button class="btn-primary" id="export-btn">Export ZIP</button>
+          <div id="export-status"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script>
+    'use strict';
+
+    // ---------- state ----------
+    let beforeFile = null;   // { file, blobPromise }
+    let afterFile = null;
+    let galleryFiles = [];   // array of File
+    const queue = [];        // array of finalized case objects (with files + meta)
+
+    // ---------- helpers: element refs ----------
+    const el = (id) => document.getElementById(id);
+
+    const caseNumberInput = el('case-number');
+    const badgeInput = el('case-badge');
+    const titleInput = el('case-title');
+    const descInput = el('case-desc');
+    const treatmentInput = el('case-treatment');
+    const sessionsInput = el('case-sessions');
+    const durationInput = el('case-duration');
+
+    const beforeInput = el('before-input');
+    const afterInput = el('after-input');
+    const galleryInput = el('gallery-input');
+    const galleryUploader = el('gallery-uploader');
+    const galleryAddTile = el('gallery-add-tile');
+    const galleryCountLabel = el('gallery-count');
+
+    // ---------- live preview text sync ----------
+    function syncPreviewText() {
+      el('preview-badge').textContent = badgeInput.value || 'Category';
+      el('preview-title').textContent = titleInput.value || 'Case Title';
+      el('preview-desc').textContent = descInput.value || 'Description will appear here.';
+      el('preview-treatment').textContent = treatmentInput.value || '—';
+      el('preview-sessions').textContent = sessionsInput.value || '—';
+      el('preview-duration').textContent = durationInput.value || '—';
+    }
+    [badgeInput, titleInput, descInput, treatmentInput, sessionsInput, durationInput]
+      .forEach(input => input.addEventListener('input', syncPreviewText));
+
+    // ---------- before / after upload ----------
+    function setupSingleUpload(inputEl, tileEl, previewImgId, onSet) {
+      inputEl.addEventListener('change', () => {
+        const file = inputEl.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        tileEl.innerHTML = `<img src="${url}" alt="preview"><input type="file" accept="image/*" id="${inputEl.id}">`;
+        // re-bind the freshly recreated input
+        const freshInput = tileEl.querySelector('input[type="file"]');
+        freshInput.addEventListener('change', () => inputEl.dispatchEvent);
+        el(previewImgId).src = url;
+        onSet(file);
+        rebindSingleUpload(inputEl.id, tileEl, previewImgId, onSet);
+      });
+    }
+
+    function rebindSingleUpload(inputId, tileEl, previewImgId, onSet) {
+      const freshInput = document.getElementById(inputId);
+      freshInput.addEventListener('change', () => {
+        const file = freshInput.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        tileEl.querySelector('img').src = url;
+        el(previewImgId).src = url;
+        onSet(file);
+      });
+    }
+
+    setupSingleUpload(beforeInput, el('before-tile'), 'preview-before', (f) => beforeFile = f);
+    setupSingleUpload(afterInput, el('after-tile'), 'preview-after', (f) => afterFile = f);
+
+    // ---------- gallery upload ----------
+    function renderGalleryThumbs() {
+      // remove existing thumbs (keep the add tile)
+      galleryUploader.querySelectorAll('.thumb').forEach(t => t.remove());
+      galleryFiles.forEach((file, idx) => {
+        const url = URL.createObjectURL(file);
+        const thumb = document.createElement('div');
+        thumb.className = 'thumb';
+        thumb.innerHTML = `<img src="${url}" alt="gallery photo ${idx + 1}"><button type="button" class="remove-btn" data-idx="${idx}">&times;</button>`;
+        galleryUploader.insertBefore(thumb, galleryAddTile);
+      });
+      galleryCountLabel.textContent = `${galleryFiles.length} photo${galleryFiles.length === 1 ? '' : 's'} added`;
+    }
+
+    galleryUploader.addEventListener('click', (e) => {
+      if (e.target.classList.contains('remove-btn')) {
+        const idx = parseInt(e.target.dataset.idx, 10);
+        galleryFiles.splice(idx, 1);
+        renderGalleryThumbs();
+      }
+    });
+
+    galleryInput.addEventListener('change', () => {
+      Array.from(galleryInput.files).forEach(f => galleryFiles.push(f));
+      galleryInput.value = ''; // reset so selecting the same file again still fires change
+      renderGalleryThumbs();
+    });
+
+    // ---------- image -> jpeg blob (resize + normalize) ----------
+    function fileToJpegBlob(file, maxDim = 1600, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          let { width, height } = img;
+          if (width > maxDim || height > maxDim) {
+            if (width > height) { height = Math.round(height * (maxDim / width)); width = maxDim; }
+            else { width = Math.round(width * (maxDim / height)); height = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          canvas.toBlob((blob) => {
+            URL.revokeObjectURL(url);
+            if (blob) resolve(blob); else reject(new Error('toBlob failed'));
+          }, 'image/jpeg', quality);
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    // ---------- form status ----------
+    function showStatus(elId, message, type) {
+      const box = el(elId);
+      box.innerHTML = `<div class="status-msg ${type}">${message}</div>`;
+      setTimeout(() => { box.innerHTML = ''; }, 5000);
+    }
+
+    // ---------- add case to queue ----------
+    el('add-case-btn').addEventListener('click', () => {
+      const caseNumber = parseInt(caseNumberInput.value, 10);
+      if (!caseNumber) { showStatus('form-status', 'Please set a valid case number.', 'error'); return; }
+      if (!titleInput.value.trim()) { showStatus('form-status', 'Please enter a case title.', 'error'); return; }
+      if (!beforeFile || !afterFile) { showStatus('form-status', 'Please upload both a before and after photo.', 'error'); return; }
+      if (galleryFiles.length === 0) { showStatus('form-status', 'Please add at least one gallery photo.', 'error'); return; }
+
+      queue.push({
+        caseNumber,
+        badge: badgeInput.value.trim() || 'Category',
+        title: titleInput.value.trim(),
+        desc: descInput.value.trim() || 'Description coming soon.',
+        treatment: treatmentInput.value.trim() || '—',
+        sessions: sessionsInput.value.trim() || '—',
+        duration: durationInput.value.trim() || '—',
+        beforeFile,
+        afterFile,
+        galleryFiles: [...galleryFiles]
+      });
+
+      renderQueue();
+      showStatus('form-status', `Case ${caseNumber} added to the export list.`, 'success');
+      resetForm();
+    });
+
+    function resetForm() {
+      badgeInput.value = '';
+      titleInput.value = '';
+      descInput.value = '';
+      treatmentInput.value = '';
+      sessionsInput.value = '';
+      durationInput.value = '';
+      caseNumberInput.value = parseInt(caseNumberInput.value, 10) + 1;
+
+      beforeFile = null;
+      afterFile = null;
+      galleryFiles = [];
+
+      el('before-tile').innerHTML = `<span class="plus-mark">+</span><input type="file" accept="image/*" id="before-input">`;
+      el('after-tile').innerHTML = `<span class="plus-mark">+</span><input type="file" accept="image/*" id="after-input">`;
+      setupSingleUpload(document.getElementById('before-input'), el('before-tile'), 'preview-before', (f) => beforeFile = f);
+      setupSingleUpload(document.getElementById('after-input'), el('after-tile'), 'preview-after', (f) => afterFile = f);
+
+      el('preview-before').src = '';
+      el('preview-after').src = '';
+      renderGalleryThumbs();
+      syncPreviewText();
+    }
+
+    el('clear-form-btn').addEventListener('click', resetForm);
+
+    function renderQueue() {
+      const list = el('queue-list');
+      el('queue-total').textContent = queue.length;
+      if (queue.length === 0) {
+        list.innerHTML = '<p class="empty-msg" id="queue-empty">No cases added yet.</p>';
+        return;
+      }
+      list.innerHTML = '';
+      queue.forEach((c, idx) => {
+        const chip = document.createElement('div');
+        chip.className = 'queue-chip';
+        chip.innerHTML = `Case ${c.caseNumber} — ${c.title} <button type="button" data-idx="${idx}">&times;</button>`;
+        list.appendChild(chip);
+      });
+    }
+
+    el('queue-list').addEventListener('click', (e) => {
+      if (e.target.tagName === 'BUTTON') {
+        const idx = parseInt(e.target.dataset.idx, 10);
+        queue.splice(idx, 1);
+        renderQueue();
+      }
+    });
+
+    // ---------- export ----------
+    el('export-btn').addEventListener('click', async () => {
+      if (queue.length === 0) { showStatus('export-status', 'Add at least one case first.', 'error'); return; }
+      showStatus('export-status', 'Building ZIP, please wait...', 'success');
+
+      const zip = new JSZip();
+      const imagesFolder = zip.folder('assets/images');
+      const galleryFolder = zip.folder('assets/images/gallery');
+
+      let casesHtmlBlocks = '';
+      let galleryJsEntries = '';
+
+      for (const c of queue) {
+        const n = c.caseNumber;
+
+        const beforeBlob = await fileToJpegBlob(c.beforeFile);
+        const afterBlob = await fileToJpegBlob(c.afterFile);
+        imagesFolder.file(`case-${n}-before.jpg`, beforeBlob);
+        imagesFolder.file(`case-${n}-after.jpg`, afterBlob);
+
+        const caseGalleryFolder = galleryFolder.folder(`case-${n}`);
+        let i = 1;
+        for (const gFile of c.galleryFiles) {
+          const blob = await fileToJpegBlob(gFile);
+          const num = String(i).padStart(2, '0');
+          caseGalleryFolder.file(`img-${num}.jpg`, blob);
+          i++;
+        }
+        const galleryCount = c.galleryFiles.length;
+
+        casesHtmlBlocks += `
+            <li id="case-${n}">
+              <div class="case-detail-card">
+
+                <div class="case-detail-images">
+                  <figure class="img-holder" style="--width: 600; --height: 450;">
+                    <img src="./assets/images/case-${n}-before.jpg" width="600" height="450" loading="lazy"
+                      alt="Before ${escapeHtml(c.title)}" class="img-cover">
+                    <figcaption>Before</figcaption>
+                  </figure>
+                  <figure class="img-holder" style="--width: 600; --height: 450;">
+                    <img src="./assets/images/case-${n}-after.jpg" width="600" height="450" loading="lazy"
+                      alt="After ${escapeHtml(c.title)}" class="img-cover">
+                    <figcaption>After</figcaption>
+                  </figure>
+                </div>
+
+                <span class="case-detail-badge">${escapeHtml(c.badge)}</span>
+
+                <h3 class="h3">${escapeHtml(c.title)}</h3>
+
+                <p class="card-text">
+                  ${escapeHtml(c.desc)}
+                </p>
+
+                <ul class="case-detail-meta">
+                  <li><span class="label">Treatment</span><span class="value">${escapeHtml(c.treatment)}</span></li>
+                  <li><span class="label">Sessions</span><span class="value">${escapeHtml(c.sessions)}</span></li>
+                  <li><span class="label">Duration</span><span class="value">${escapeHtml(c.duration)}</span></li>
+                </ul>
+
+                <div class="case-detail-more">
+                  <a href="gallery.html?case=${n}" class="btn-outline">See More Images</a>
+                </div>
+
+              </div>
+            </li>
+`;
+
+        galleryJsEntries += `      "${n}": { title: "${escapeJs(c.title)}", folder: "case-${n}", count: ${galleryCount} },\n`;
+      }
+
+      zip.file('paste-into-cases.html.txt',
+        'Paste the block(s) below inside <ul class="case-detail-list"> ... </ul> in cases.html:\n\n' + casesHtmlBlocks);
+
+      zip.file('paste-into-gallery.html.txt',
+        'Add/replace the matching entries inside the casesData object in gallery.html:\n\n' + galleryJsEntries);
+
+      const content = await zip.generateAsync({ type: 'blob' });
+      const url = URL.createObjectURL(content);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'dentelo-new-cases.zip';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+
+      showStatus('export-status', 'ZIP downloaded. Unzip it, upload the assets/images files to your server, then paste the two text files\' contents into cases.html and gallery.html.', 'success');
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function escapeJs(str) { return str.replace(/\\/g, '\\\\').replace(/"/g, '\\"'); }
+
+    // init
+    renderGalleryThumbs();
+    syncPreviewText();
+  </script>
+
+</body>
+
+</html>

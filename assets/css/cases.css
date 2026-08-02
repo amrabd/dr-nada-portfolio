@@ -1,0 +1,415 @@
+/*-----------------------------------*\
+  #CASES / OUR WORK
+  (matches design tokens already defined in style.css)
+\*-----------------------------------*/
+
+.cases .section-title { margin-block-end: 15px; }
+
+.cases-intro {
+  max-width: 550px;
+  margin-inline: auto;
+  margin-block-end: 50px;
+  line-height: 1.7;
+  color: var(--sonic-silver);
+}
+
+.case-list {
+  display: grid;
+  gap: 30px;
+}
+
+.case-card {
+  border-radius: var(--radius-4);
+  box-shadow: var(--shadow-5);
+  background-color: var(--white);
+  height: 100%;
+}
+
+.case-card .card-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-4) var(--radius-4) 0 0;
+}
+
+.case-card .card-banner img { transition: var(--transition); }
+
+.case-card:is(:hover, :focus-within) .card-banner img { transform: scale(1.1); }
+
+.case-card .card-badge {
+  background-image: var(--gradient);
+  color: var(--white);
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: var(--fs-7);
+  font-weight: var(--fw-500);
+  padding: 8px 16px;
+  border-radius: var(--radius-6);
+  text-transform: uppercase;
+}
+
+.case-card .card-content { padding: 25px 30px 30px; }
+
+.case-card .card-title { margin-block-end: 8px; transition: var(--transition); }
+
+.case-card .card-title:is(:hover, :focus) { color: var(--royal-blue-light); }
+
+.case-card .card-text { margin-block-end: 15px; }
+
+.case-card .card-link {
+  position: relative;
+  color: var(--royal-blue-light);
+  font-weight: var(--fw-500);
+  text-transform: uppercase;
+  width: max-content;
+  transition: var(--transition);
+}
+
+.case-card .card-link::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--royal-blue-light);
+  transition: var(--transition);
+}
+
+.case-card .card-link:is(:hover, :focus) { color: var(--oxford-blue-1); }
+
+.case-card .card-link:is(:hover, :focus)::after { background-color: var(--oxford-blue-1); }
+
+.cases-btn-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 50px;
+}
+
+
+
+/*-----------------------------------*\
+  #CASES PAGE (cases.html)
+\*-----------------------------------*/
+
+.page-banner {
+  background-color: var(--oxford-blue-1);
+  padding-block: 60px;
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.page-banner .container {
+  width: 100%;
+  box-sizing: border-box;
+  display: block;
+}
+
+.page-banner-title {
+  color: var(--white);
+  font-family: var(--ff-poppins);
+  font-weight: var(--fw-700);
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.25;
+  margin-block: 0 12px;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.page-banner-breadcrumb {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  color: var(--lavender-web);
+  font-size: var(--fs-7);
+  margin: 0;
+}
+
+.page-banner-breadcrumb a { color: var(--carolina-blue); }
+
+.page-banner-breadcrumb a:is(:hover, :focus) { color: var(--white); }
+
+.case-detail-list {
+  display: grid;
+  gap: 60px;
+}
+
+.case-detail-card {
+  border-radius: var(--radius-4);
+  box-shadow: var(--shadow-5);
+  background-color: var(--white);
+  padding: 30px;
+  scroll-margin-top: 120px;
+}
+
+.case-detail-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-block-end: 25px;
+}
+
+.case-detail-images figure {
+  position: relative;
+  border-radius: var(--radius-4);
+  overflow: hidden;
+}
+
+.case-detail-images figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--black_10);
+  backdrop-filter: blur(4px);
+  color: var(--white);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-600);
+  text-align: center;
+  text-transform: uppercase;
+  padding: 8px;
+}
+
+.case-detail-badge {
+  display: inline-block;
+  background-image: var(--gradient);
+  color: var(--white);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-500);
+  padding: 6px 14px;
+  border-radius: var(--radius-6);
+  text-transform: uppercase;
+  margin-block-end: 12px;
+}
+
+.case-detail-card .h3 { margin-block-end: 10px; }
+
+.case-detail-card .card-text { margin-block-end: 20px; }
+
+.case-detail-meta {
+  display: grid;
+  gap: 10px;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--gainsboro_50);
+}
+
+.case-detail-meta li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: var(--fs-7);
+}
+
+.case-detail-meta .label {
+  color: var(--sonic-silver);
+  font-weight: var(--fw-600);
+}
+
+.case-detail-meta .value { color: var(--oxford-blue-2); text-align: right; }
+
+.case-detail-more {
+  margin-block-start: 25px;
+  text-align: center;
+}
+
+.btn-outline {
+  display: inline-block;
+  border: 2px solid var(--royal-blue-light);
+  color: var(--royal-blue-light);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-600);
+  text-transform: uppercase;
+  padding: 12px 26px;
+  border-radius: var(--radius-4);
+  transition: var(--transition);
+}
+
+.btn-outline:is(:hover, :focus) {
+  background-image: var(--gradient);
+  color: var(--white);
+  border-color: transparent;
+}
+
+
+
+/*-----------------------------------*\
+  #GALLERY PAGE (gallery.html)
+\*-----------------------------------*/
+
+.gallery-section .gallery-title { margin-block-end: 40px; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-4);
+  overflow: hidden;
+  cursor: pointer;
+  aspect-ratio: 1 / 1;
+  background-color: var(--light-gray);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.gallery-item:is(:hover, :focus-visible) img { transform: scale(1.08); }
+
+.gallery-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--black_10);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.gallery-item:is(:hover, :focus-visible)::after { opacity: 1; }
+
+.gallery-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--royal-blue-light);
+  font-weight: var(--fw-500);
+  text-transform: uppercase;
+  font-size: var(--fs-7);
+  margin-block-end: 40px;
+}
+
+.gallery-back-link:is(:hover, :focus) { color: var(--oxford-blue-1); }
+
+/* lightbox */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background-color: hsla(0, 0%, 0%, 0.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.lightbox.active { display: flex; }
+
+.lightbox-img-wrapper {
+  max-width: 90vw;
+  max-height: 85vh;
+}
+
+.lightbox-img-wrapper img {
+  max-width: 90vw;
+  max-height: 85vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--radius-4);
+  display: block;
+}
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: fixed;
+  background-color: hsla(0, 0%, 100%, 0.15);
+  color: var(--white);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 22px;
+  transition: var(--transition);
+}
+
+.lightbox-close:is(:hover, :focus),
+.lightbox-prev:is(:hover, :focus),
+.lightbox-next:is(:hover, :focus) { background-color: hsla(0, 0%, 100%, 0.3); }
+
+.lightbox-close { top: 20px; right: 20px; }
+
+.lightbox-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+
+.lightbox-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+.lightbox-counter {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--white);
+  font-size: var(--fs-7);
+  background-color: hsla(0, 0%, 100%, 0.15);
+  padding: 6px 16px;
+  border-radius: var(--radius-6);
+}
+
+
+
+/**
+ * responsive: gallery grid 4-up on wider screens
+ */
+
+@media (min-width: 575px) {
+
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+
+}
+
+@media (min-width: 768px) {
+
+  .gallery-grid { grid-template-columns: repeat(4, 1fr); }
+
+}
+
+
+
+/**
+ * responsive for larger than 575px screen
+ */
+
+@media (min-width: 575px) {
+
+  .case-list { grid-template-columns: 1fr 1fr; }
+
+  .case-detail-list { grid-template-columns: 1fr 1fr; }
+
+}
+
+
+
+/**
+ * responsive for larger than 992px screen
+ */
+
+@media (min-width: 992px) {
+
+  .case-list { grid-template-columns: repeat(3, 1fr); }
+
+}
+
+
+
+/**
+ * responsive for larger than 1200px screen
+ */
+
+@media (min-width: 1200px) {
+
+  .case-detail-list { grid-template-columns: repeat(3, 1fr); }
+
+}
